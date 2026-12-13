@@ -280,18 +280,23 @@
           </div>
           <div class="sm:col-span-2 pt-2">
             <button type="submit" class="w-full py-3 rounded-xl bg-[#006233] hover:bg-[#004d28] text-white font-bold text-sm transition" data-i18n="btn_submit">
-              Générer ma demande
+              Envoyer ma demande sur WhatsApp
             </button>
           </div>
         </form>
 
-        <div id="order-result" class="hidden mt-5 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-sm text-emerald-950 space-y-2">
-          <div class="font-bold" data-i18n="res_ok">Demande prête à envoyer :</div>
+        <div id="order-result" class="hidden mt-5 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-sm text-emerald-950 space-y-3">
+          <div class="font-bold" data-i18n="res_ok">Votre demande est prête sur WhatsApp :</div>
           <pre id="order-summary" class="whitespace-pre-wrap font-sans text-xs bg-white p-3 rounded-lg border border-emerald-200"></pre>
-          <button id="copy-btn" type="button" class="px-4 py-1.5 rounded-lg bg-[#006233] text-white text-xs font-bold hover:bg-[#004d28] transition" data-i18n="btn_copy">
-            Copier le message
-          </button>
-          <span id="copy-feedback" class="text-xs font-semibold text-[#006233] ms-2 hidden">Copié !</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <a id="wa-link" href="https://wa.me/213794901690" target="_blank" rel="noopener" class="px-4 py-2 rounded-lg bg-[#006233] text-white text-xs font-bold hover:bg-[#004d28] transition" data-i18n="btn_wa">
+              Ouvrir WhatsApp (0794 90 16 90)
+            </a>
+            <button id="copy-btn" type="button" class="px-4 py-2 rounded-lg border border-[#006233] text-[#006233] text-xs font-bold hover:bg-emerald-100 transition" data-i18n="btn_copy">
+              Copier le message
+            </button>
+            <span id="copy-feedback" class="text-xs font-semibold text-[#006233] ms-1 hidden">Copié !</span>
+          </div>
         </div>
       </div>
     </section>
@@ -300,7 +305,7 @@
   <footer class="bg-slate-900 text-slate-400 py-8 text-center text-xs">
     <div class="max-w-6xl mx-auto px-4">
       <div class="font-bold text-white text-sm mb-1">FOCODIX DZ — AutoSchool DZ</div>
-      <div>Conception & Développement : <span class="text-emerald-400 font-semibold">Iyad Bezz</span></div>
+      <div>Conception & Développement : <span class="text-emerald-400 font-semibold">Iyad Bezz</span> • <a href="https://wa.me/213794901690" target="_blank" rel="noopener" class="text-white hover:text-emerald-400 font-semibold" dir="ltr" style="display:inline-block;">WhatsApp : 0794 90 16 90</a></div>
     </div>
   </footer>
 
@@ -339,7 +344,7 @@
         order_title: "Demander une démonstration ou commander",
         order_sub: "Remplissez ces informations pour préparer votre fiche de commande (Alger, Blida, Boumerdès, Tizi Ouzou, Aïn Defla et toutes les wilayas).",
         lbl_name: "Nom de l'auto-école", lbl_wilaya: "Wilaya", lbl_phone: "Numéro de téléphone", lbl_type: "Souhait",
-        btn_submit: "Générer ma demande", res_ok: "Demande prête à envoyer :", btn_copy: "Copier le message"
+        btn_submit: "Envoyer ma demande sur WhatsApp", res_ok: "Votre demande est prête sur WhatsApp :", btn_wa: "Ouvrir WhatsApp (0794 90 16 90)", btn_copy: "Copier le message"
       },
       ar: {
         currency: "دج", nav_features: "المزايا", nav_roi: "التوفير", nav_pricing: "الترخيص", nav_faq: "الأسئلة", nav_cta: "اطلب الآن",
@@ -374,7 +379,7 @@
         order_title: "اطلب عرضًا تجريبيًا أو احجز نسختك",
         order_sub: "املأ المعلومات التالية لتجهيز طلبك (الجزائر، البليدة، بومرداس، تيزي وزو، عين الدفلى وجميع الولايات).",
         lbl_name: "اسم مدرسة السياقة", lbl_wilaya: "الولاية", lbl_phone: "رقم الهاتف", lbl_type: "الطلب",
-        btn_submit: "تجهيز الطلب", res_ok: "الطلب جاهز للإرسال:", btn_copy: "نسخ الرسالة"
+        btn_submit: "إرسال الطلب عبر واتساب", res_ok: "طلبك جاهز للإرسال عبر واتساب:", btn_wa: "فتح واتساب (0794 90 16 90)", btn_copy: "نسخ الرسالة"
       }
     };
 
@@ -413,19 +418,24 @@
     const copyBtn = document.getElementById("copy-btn");
     const copyFeedback = document.getElementById("copy-feedback");
 
+    const waLink = document.getElementById("wa-link");
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const school = document.getElementById("inp-school").value.trim();
       const wilaya = document.getElementById("inp-wilaya").value;
       const phone = document.getElementById("inp-phone").value.trim();
       const type = document.getElementById("inp-type").value;
-      summaryEl.textContent =
+      const msg =
         `FOCODIX DZ — AutoSchool DZ\n` +
         `Auto-école : ${school}\n` +
         `Wilaya : ${wilaya}\n` +
         `Téléphone : ${phone}\n` +
         `Demande : ${type} (Licence à vie)`;
+      summaryEl.textContent = msg;
+      const waUrl = "https://wa.me/213794901690?text=" + encodeURIComponent(msg);
+      waLink.href = waUrl;
       resultBox.classList.remove("hidden");
+      window.open(waUrl, "_blank", "noopener");
     });
 
     copyBtn.addEventListener("click", () => {
