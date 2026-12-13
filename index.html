@@ -38,8 +38,7 @@
 
       <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
         <a href="#features" class="hover:text-[#006233] transition" data-i18n="nav_features">Fonctionnalités</a>
-        <a href="#roi" class="hover:text-[#006233] transition" data-i18n="nav_roi">Rentabilité</a>
-        <a href="#pricing" class="hover:text-[#006233] transition" data-i18n="nav_pricing">Tarif</a>
+        <a href="#pricing" class="hover:text-[#006233] transition" data-i18n="nav_pricing">Licence</a>
         <a href="#faq" class="hover:text-[#006233] transition" data-i18n="nav_faq">FAQ</a>
       </nav>
 
@@ -74,7 +73,7 @@
 
           <div class="flex flex-wrap items-center gap-3 pt-1">
             <a href="#order" class="px-6 py-3.5 rounded-xl bg-[#d21034] hover:bg-[#b00d2b] text-white font-bold text-sm sm:text-base shadow-md transition" data-i18n="hero_cta1">
-              Obtenir la licence à vie — 30 000 DA
+              Demander une démonstration gratuite
             </a>
             <a href="#features" class="px-6 py-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm sm:text-base transition" data-i18n="hero_cta2">
               Voir les fonctionnalités
@@ -83,7 +82,7 @@
 
           <div class="grid grid-cols-3 gap-4 pt-4 border-t border-slate-100 max-w-lg">
             <div>
-              <div class="text-xl sm:text-2xl font-extrabold text-[#006233]"><span dir="ltr" style="display:inline-block;">30 000</span> <span data-i18n="currency">DA</span></div>
+              <div class="text-xl sm:text-2xl font-extrabold text-[#006233]" data-i18n="stat1_val">À vie</div>
               <div class="text-xs text-slate-500 font-medium" data-i18n="stat1">Paiement unique à vie</div>
             </div>
             <div>
@@ -183,38 +182,6 @@
       </div>
     </section>
 
-    <!-- ROI Calculator -->
-    <section id="roi" class="py-14 bg-white border-y border-slate-200">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6">
-        <div class="bg-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-200">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div class="space-y-2 max-w-md">
-              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900" data-i18n="roi_title">Calculez votre économie réelle</h2>
-              <p class="text-sm text-slate-600" data-i18n="roi_desc">Comparez notre licence unique à vie (30 000 DA) à un logiciel par abonnement mensuel :</p>
-              <div class="pt-2">
-                <label for="monthly-range" class="block text-xs font-bold text-slate-700 mb-1">
-                  <span data-i18n="roi_label">Abonnement mensuel concurrent :</span>
-                  <span id="monthly-val" dir="ltr" style="display:inline-block;" class="text-[#d21034] font-extrabold">4 000 DA / mois</span>
-                </label>
-                <input id="monthly-range" type="range" min="2000" max="8000" step="500" value="4000" class="w-full accent-[#006233] cursor-pointer" />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-4 shrink-0">
-              <div class="bg-white rounded-xl p-4 border border-slate-200 text-center">
-                <div class="text-xs text-slate-500 font-semibold" data-i18n="roi_1y">Économie sur 1 an</div>
-                <div id="save-1y" dir="ltr" style="unicode-bidi:isolate;" class="text-xl sm:text-2xl font-extrabold text-[#006233] mt-1">18 000 DA</div>
-              </div>
-              <div class="bg-white rounded-xl p-4 border border-slate-200 text-center">
-                <div class="text-xs text-slate-500 font-semibold" data-i18n="roi_3y">Économie sur 3 ans</div>
-                <div id="save-3y" dir="ltr" style="unicode-bidi:isolate;" class="text-xl sm:text-2xl font-extrabold text-[#d21034] mt-1">114 000 DA</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Pricing -->
     <section id="pricing" class="py-16 max-w-4xl mx-auto px-4 sm:px-6">
       <div class="bg-white rounded-3xl border-2 border-[#006233] shadow-lg overflow-hidden">
@@ -224,7 +191,8 @@
         </div>
         <div class="p-6 sm:p-10 grid md:grid-cols-2 gap-8 items-center">
           <div>
-            <div class="text-4xl sm:text-5xl font-extrabold text-slate-900"><span dir="ltr" style="display:inline-block;">30 000</span> <span class="text-xl text-[#d21034]" data-i18n="currency">DA</span></div>
+            <div class="text-3xl sm:text-4xl font-extrabold text-slate-900" data-i18n="price_headline">Offre Clé en Main</div>
+            <div class="text-sm font-bold text-[#d21034] mt-1" data-i18n="price_sub">Tarif communiqué sur demande ou lors de la démo</div>
             <p class="mt-2 text-sm text-slate-600" data-i18n="price_desc">Installation complète sur votre PC Windows, formation rapide incluse et zéro frais cachés.</p>
             <a href="#order" class="mt-6 inline-block w-full text-center px-6 py-3.5 rounded-xl bg-[#d21034] hover:bg-[#b00d2b] text-white font-bold transition" data-i18n="price_cta">
               Réserver ma licence maintenant
@@ -307,7 +275,7 @@
             <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lbl_type">Souhait</label>
             <select id="inp-type" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#006233]">
               <option value="Démo sur place">Démonstration sur place</option>
-              <option value="Installation 30 000 DA">Installation immédiate (30 000 DA)</option>
+              <option value="Installation complète">Installation complète sur place</option>
             </select>
           </div>
           <div class="sm:col-span-2 pt-2">
@@ -339,12 +307,12 @@
   <script>
     const translations = {
       fr: {
-        currency: "DA", nav_features: "Fonctionnalités", nav_roi: "Rentabilité", nav_pricing: "Tarif", nav_faq: "FAQ", nav_cta: "Commander",
+        currency: "DA", nav_features: "Fonctionnalités", nav_roi: "Rentabilité", nav_pricing: "Licence", nav_faq: "FAQ", nav_cta: "Commander",
         hero_badge: "Conçu pour les auto-écoles algériennes • 100 % Hors ligne",
         hero_title: "Gérez votre auto-école avec rigueur, sans abonnement ni connexion internet.",
         hero_desc: "AutoSchool DZ centralise vos candidats, paiements, séances de conduite, examens officiels en PDF arabe et votre banque de QCM du code de la route. Vos données restent sur votre PC, en toute conformité.",
-        hero_cta1: "Obtenir la licence à vie — 30 000 DA", hero_cta2: "Voir les fonctionnalités",
-        stat1: "Paiement unique à vie", stat2: "Local & sans internet", stat3: "Prêt pour l'examen officiel",
+        hero_cta1: "Demander une démonstration gratuite", hero_cta2: "Voir les fonctionnalités",
+        stat1_val: "À vie", stat1: "Sans abonnement mensuel", stat2: "Local & sans internet", stat3: "Prêt pour l'examen officiel",
         card_status: "Clé en main",
         bullet1: "Interface 100 % en arabe adaptée aux secrétaires et gérants",
         bullet2: "Impression directe de la liste d'examen officiel (PDF A4)",
@@ -359,10 +327,7 @@
         f4_t: "Examens Officiels PDF", f4_d: "Sélectionnez vos candidats prêts et générez en 1 clic la liste officielle format A4 paysage prête à imprimer et signer.",
         f5_t: "Tests & Code de la route", f5_d: "Préparez vos élèves avec des séries illustrées (112+ questions, 56+ visuels) et suivez leur progression avant l'examen.",
         f6_t: "Loi 18-07 & Loi 26-09", f6_d: "Aucune fuite vers le cloud : la base reste sur votre ordinateur avec sauvegarde en 1 clic et rappel des articles du code 26-09.",
-        roi_title: "Calculez votre économie réelle",
-        roi_desc: "Comparez notre licence unique à vie (30 000 DA) à un logiciel par abonnement mensuel :",
-        roi_label: "Abonnement mensuel concurrent :", roi_1y: "Économie sur 1 an", roi_3y: "Économie sur 3 ans",
-        price_plan: "Licence Professionnelle À Vie", price_tag: "Paiement unique",
+        price_plan: "Licence Professionnelle À Vie", price_tag: "Sans abonnement", price_headline: "Offre Clé en Main", price_sub: "Tarif communiqué sur demande ou lors de la démo",
         price_desc: "Installation complète sur votre PC Windows, formation rapide incluse et zéro frais cachés.",
         price_cta: "Réserver ma licence maintenant",
         p1: "Licence permanente liée à votre poste (1 PC)", p2: "Tous les modules débloqués sans limite de candidats",
@@ -377,12 +342,12 @@
         btn_submit: "Générer ma demande", res_ok: "Demande prête à envoyer :", btn_copy: "Copier le message"
       },
       ar: {
-        currency: "دج", nav_features: "المزايا", nav_roi: "التوفير", nav_pricing: "السعر", nav_faq: "الأسئلة", nav_cta: "اطلب الآن",
+        currency: "دج", nav_features: "المزايا", nav_roi: "التوفير", nav_pricing: "الترخيص", nav_faq: "الأسئلة", nav_cta: "اطلب الآن",
         hero_badge: "مصمم لمدارس السياقة في الجزائر • يعمل 100% دون إنترنت",
         hero_title: "سيّر مدرسة السياقة باحترافية، دون اشتراك شهري ودون إنترنت.",
         hero_desc: "برنامج AutoSchool DZ يجمع ملفات المترشحين، المدفوعات، حصص السياقة، قوائم الامتحان الرسمي بصيغة PDF وبنك أسئلة قانون المرور. بياناتك تبقى محفوظة في حاسوبك فقط.",
-        hero_cta1: "احصل على رخصة مدى الحياة — 30,000 دج", hero_cta2: "اكتشف المزايا",
-        stat1: "دفع مرة واحدة مدى الحياة", stat2: "محلي ودون إنترنت", stat3: "جاهز للامتحان الرسمي",
+        hero_cta1: "اطلب عرضًا تجريبيًا مجانيًا", hero_cta2: "اكتشف المزايا",
+        stat1_val: "مدى الحياة", stat1: "دون اشتراك شهري", stat2: "محلي ودون إنترنت", stat3: "جاهز للامتحان الرسمي",
         card_status: "جاهز للعمل",
         bullet1: "واجهة كاملة باللغة العربية سهلة للسكرتارية والمسير",
         bullet2: "طباعة مباشرة لقائمة الامتحان الرسمي (PDF A4)",
@@ -397,10 +362,7 @@
         f4_t: "الامتحان الرسمي PDF", f4_d: "اختر المترشحين الجاهزين واطبع قائمة الامتحان الرسمي بصيغة A4 بضغطة زر واحدة.",
         f5_t: "الاختبارات وقانون المرور", f5_d: "درّب المترشحين بسلاسل مصوّرة (أكثر من 112 سؤالاً و56 صورة) وتابع مستواهم قبل الامتحان.",
         f6_t: "القانون 18-07 و 26-09", f6_d: "لا إرسال للبيانات خارج حاسوبك، مع نسخ احتياطي بضغطة زر وتذكير بمواد قانون المرور 26-09.",
-        roi_title: "احسب قيمة التوفير الحقيقي",
-        roi_desc: "قارن بين رخصتنا مدى الحياة (30,000 دج مرة واحدة) وبين البرامج ذات الاشتراك الشهري:",
-        roi_label: "اشتراك شهري لبرنامج آخر:", roi_1y: "التوفير خلال سنة", roi_3y: "التوفير خلال 3 سنوات",
-        price_plan: "الرخصة المهنية مدى الحياة", price_tag: "دفع مرة واحدة",
+        price_plan: "الرخصة المهنية مدى الحياة", price_tag: "دون اشتراك", price_headline: "عرض جاهز للعمل", price_sub: "يُحدَّد السعر عند الطلب أو أثناء العرض التجريبي",
         price_desc: "تنصيب كامل على حاسوب ويندوز مع شرح سريع ودون أي مصاريف إضافية.",
         price_cta: "احجز نسختك الآن",
         p1: "رخصة دائمة مرتبطة بجهازك (حاسوب واحد)", p2: "جميع الأقسام مفتوحة دون حد لعدد المترشحين",
@@ -433,26 +395,6 @@
     }
     langBtn.addEventListener("click", () => applyLang(currentLang === "fr" ? "ar" : "fr"));
 
-    // ROI Calculator
-    const range = document.getElementById("monthly-range");
-    const monthlyVal = document.getElementById("monthly-val");
-    const save1y = document.getElementById("save-1y");
-    const save3y = document.getElementById("save-3y");
-
-    function updateROI() {
-      const m = Number(range.value);
-      const fmt = (n) => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-      const cur = currentLang === "ar" ? "دج" : "DA";
-      const per = currentLang === "ar" ? "شهريًا" : "mois";
-      monthlyVal.textContent = fmt(m) + " " + cur + " / " + per;
-      const s1 = Math.max(0, m * 12 - 30000);
-      const s3 = Math.max(0, m * 36 - 30000);
-      save1y.textContent = fmt(s1) + " " + cur;
-      save3y.textContent = fmt(s3) + " " + cur;
-    }
-    range.addEventListener("input", updateROI);
-    updateROI();
-
     // FAQ Accordion
     document.querySelectorAll(".faq-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -482,7 +424,7 @@
         `Auto-école : ${school}\n` +
         `Wilaya : ${wilaya}\n` +
         `Téléphone : ${phone}\n` +
-        `Demande : ${type} (30 000 DA à vie)`;
+        `Demande : ${type} (Licence à vie)`;
       resultBox.classList.remove("hidden");
     });
 
